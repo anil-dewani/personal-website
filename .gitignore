@@ -139,6 +139,12 @@ dist
 # Optional stylelint cache
 
 # SvelteKit build / generate output
-.svelte-kit
+.svelte-kit/
 
 # End of https://www.toptal.com/developers/gitignore/api/node
+
+### Hugo ###
+personal-website/public/
+personal-website/resources/
+.hugo_build.lock
+.DS_Store
