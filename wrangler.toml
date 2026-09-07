@@ -1,10 +1,9 @@
 account_id = "c62a30c6a27e44f71d9e6a33788f9c76"
 name = "personal-website"
 workers_dev = false
-route = "anildewani.com/*"
+route = { pattern = "anildewani.com/*", zone_name = "anildewani.com" }
+compatibility_date = "2026-09-07"
 
-main = "cloudflare-worker/index.js"
-compatibility_date = "2022-08-22"
-
-[site]
-bucket = "personal-website/public/"
+[assets]
+directory = "./personal-website/public"
+not_found_handling = "404-page"
