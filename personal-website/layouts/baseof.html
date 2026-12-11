@@ -13,15 +13,16 @@
 </head>
 
 <body class="layout-boxed theme-light">
+  <a class="visually-hidden-focusable" href="#main-content">Skip to content</a>
 
   <div class="page">
     {{ partial "header/site-navigation.html" . }}
     <div class="page-wrapper">
-      <div class="page-body">
+      <main class="page-body" id="main-content">
         {{ if not .IsPage }}<h1 class="visually-hidden">{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}</h1>{{ end }}
         {{ block "main" . }}
         {{ end }}
-      </div>
+      </main>
     </div>
 
     {{ partial "footer/scripts.html" . }}

@@ -12,9 +12,9 @@
                 style="background-image: url(/camera.jpg)"></span>
             </div>
             <div class="col">
-              <h4 class="card-title m-0">
+              <h2 class="h4 card-title m-0">
                 <span>Canon 7D</span>
-              </h4>
+              </h2>
               <div class="text-muted">
                 85mm f1.8 Lens </br>
                 50mm f2.8 Lens</br>
@@ -34,6 +34,9 @@
     {{ $entry := . }}
     {{ with $page.Resources.Get (printf "images/%s" $entry.file) }}
     {{ $img := . }}
+    {{ $orientation := "1" }}
+    {{ with $img.Meta }}{{ with .Exif }}{{ $orientation = printf "%v" .Orientation }}{{ end }}{{ end }}
+    {{ if ne $orientation "1" }}{{ $img = $img.Filter images.AutoOrient }}{{ end }}
     {{ $thumb := $img.Resize "600x webp" }}
     {{ $full := $img.Process "webp" }}
     {{ if gt $img.Width 1600 }}{{ $full = $img.Resize "1600x webp" }}{{ end }}

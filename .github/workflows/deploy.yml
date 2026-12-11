@@ -20,6 +20,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
+      - name: Cache Hugo resources
+        uses: actions/cache@v6.1.0
+        with:
+          path: personal-website/resources
+          key: hugo-resources-${{ hashFiles('personal-website/content/**', 'personal-website/layouts/**', 'personal-website/assets/**', 'personal-website/hugo.toml') }}
+          restore-keys: |
+            hugo-resources-
+
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3.3.0
         with:
@@ -28,6 +36,20 @@ jobs:
       - name: Build
         working-directory: ./personal-website
         run: hugo --minify --gc --printPathWarnings
+
+      - name: Verify photo orientation
+        run: |
+          python3 - <<'PY'
+          import re
+          html = open("personal-website/public/photography/index.html").read()
+          for title in ("Paraglyding Buddies", "Architectural Paradise"):
+              match = re.search(r'<img[^>]*alt="' + re.escape(title) + r'"[^>]*>', html)
+              assert match, f"missing card: {title}"
+              width = int(re.search(r"width=(\d+)", match.group(0)).group(1))
+              height = int(re.search(r"height=(\d+)", match.group(0)).group(1))
+              assert height > width, f"{title} should be portrait: {width}x{height}"
+          print("photo orientation ok")
+          PY
 
       - name: Publish to Cloudflare
         uses: cloudflare/wrangler-action@v4.1.3

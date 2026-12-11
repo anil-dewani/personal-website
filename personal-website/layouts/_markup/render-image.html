@@ -7,6 +7,9 @@
   {{- $res = .Page.Resources.GetMatch $src -}}
 {{- end -}}
 {{- if $res -}}
+  {{- $orientation := "1" -}}
+  {{- with $res.Meta }}{{ with .Exif }}{{ $orientation = printf "%v" .Orientation }}{{ end }}{{ end -}}
+  {{- if ne $orientation "1" }}{{ $res = $res.Filter images.AutoOrient }}{{ end -}}
   {{- $small := $res.Resize "800x webp" -}}
   {{- $srcset := printf "%s 800w" $small.RelPermalink -}}
   {{- if gt $res.Width 800 -}}

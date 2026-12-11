@@ -56,8 +56,7 @@
 
         {{ range first 1 (where .Site.RegularPages "Type" "blog").ByDate.Reverse }}
         <div class="col-lg-4">
-          <div class="card">
-            <div class="card-status-top bg-primary"></div>
+          <div class="card card-accent">
             <div class="card-img-bottom img-responsive img-responsive-21x9"
               style="background-image: url({{ .Params.cover_photo }});padding-top:18%;"></div>
             <div class="card-body">
