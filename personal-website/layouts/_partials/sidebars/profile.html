@@ -1,8 +1,10 @@
 <div class="card">
   <div class="card-body text-center">
     <div class="mb-3">
-      <span class="avatar avatar-xl avatar-rounded"
-        style="background-image: url({{ .Site.Params.coder_photo }})"></span>
+      <span class="avatar avatar-xl avatar-rounded">
+        <img src="{{ .Site.Params.coder_photo }}" alt="{{ .Site.Params.coder_name }}" width="350" height="340"
+          loading="eager" fetchpriority="high">
+      </span>
     </div>
     <div class="card-title mb-1">{{ .Site.Params.coder_name }}</div>
     <div class="text">{{ .Site.Params.coder_bio }}</div>
