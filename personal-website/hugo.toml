@@ -4,6 +4,7 @@ title = "Anil Dewani"
 
 [Params]
 website_logo = "/anil-dewani-logo.png"
+images = ["/rectangle/coding-philosophy-cover.jpeg"]
 coder_photo = "/photoofme.jpeg"
 coder_name = "Anil Dewani"
 coder_bio = "Developer, Tinkerer, Enterprenuer"

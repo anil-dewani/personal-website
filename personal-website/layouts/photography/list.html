@@ -9,7 +9,7 @@
           <div class="row g-2 align-items-center">
             <div class="col-auto">
               <span class="avatar avatar-lg"
-                style="background-image: url(https://kagi.com/proxy/Front.jpg?c=Z2MjnGhquKWoLNQr8pO8MYozktYKPQtLK1eBD7uPqm8IpLixOtzhHLyHuACQ5G1HtBG1VeeKDdaJPnou91rjcboJVvxNzFd3IjXRCuz2N8k%3D)"></span>
+                style="background-image: url(/camera.jpg)"></span>
             </div>
             <div class="col">
               <h4 class="card-title m-0">
@@ -34,7 +34,7 @@
     {{ $entry := . }}
     {{ with $page.Resources.Get (printf "images/%s" $entry.file) }}
     {{ $img := . }}
-    {{ $thumb := $img.Fill "600x400 webp" }}
+    {{ $thumb := $img.Resize "600x webp" }}
     {{ $full := $img.Process "webp" }}
     {{ if gt $img.Width 1600 }}{{ $full = $img.Resize "1600x webp" }}{{ end }}
     <div class="col-sm-6 col-lg-4">

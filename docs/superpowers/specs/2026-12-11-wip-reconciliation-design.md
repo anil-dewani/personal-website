@@ -1,7 +1,7 @@
 # WIP Reconciliation + Image Pipeline Design
 
 Date: 2026-12-11
-Status: Implemented (pending deploy)
+Status: Implemented and deployed (`e83b04a`; review fixes in the follow-up commit)
 Baseline: `origin/main` at `4d042fa` plus the uncommitted Hugo rewrite in
 `~/Code/hugo-projects/personal-website`
 
@@ -50,7 +50,17 @@ optimized image variants. Keep the Path 1 CI and Cloudflare static-assets harden
 - All nine blog images local; no `i.imgur.com` references remain.
 - Disqus identifier unchanged (`page.identifier="my-code-development-philosophy"`).
 - Path 1 assets present: `robots.txt`, `_headers`, `.assetsignore`, `/css/small-alerts.css`.
-- Workflows parse; `wrangler deploy --dry-run` reads 241 asset files and exits 0.
+- Workflows parse; `wrangler deploy --dry-run` succeeds. The production deploy uploaded
+  81 new assets (46 already present).
+
+## Follow-up review fixes
+
+- Exclude the `/blog/` section page from the blog list and related-post sidebar.
+- Preserve thumbnail aspect ratios instead of center-cropping portraits.
+- Add `og:image`/`twitter:image` from the post cover and a site-level fallback.
+- Add immutable cache headers for hashed gallery images and a weekly policy for blog
+  images.
+- Make the 404 home link absolute and replace the expiring Kagi avatar with `/camera.jpg`.
 
 ## Risks and rollback
 

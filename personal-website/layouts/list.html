@@ -5,7 +5,7 @@
 
 
 
-    {{ range ( where .Site.Pages "Type" "blog" ).ByDate.Reverse }}
+    {{ range (where .Site.RegularPages "Type" "blog").ByDate.Reverse }}
     <div class="col-lg-4">
       <div class="card">
         <div class="card-status-top bg-primary"></div>
