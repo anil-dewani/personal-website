@@ -65,9 +65,27 @@
       },
     });
   };
+
+  (function () {
+    const form = document.getElementById("contact-form");
+    let started = false;
+
+    window.loadTurnstile = function () {
+      if (started) return;
+      started = true;
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit";
+      script.async = true;
+      script.defer = true;
+      document.head.appendChild(script);
+    };
+
+    if (!form) return;
+    form.addEventListener("focusin", window.loadTurnstile, { once: true });
+    form.addEventListener("pointerdown", window.loadTurnstile, { once: true });
+    form.addEventListener("submit", window.loadTurnstile, { capture: true });
+  })();
 </script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit"
-  async defer></script>
 {{ $contactJS := resources.Get "js/contact.js" | minify | fingerprint }}
 <script src="{{ $contactJS.RelPermalink }}" integrity="{{ $contactJS.Data.Integrity }}" defer></script>
 {{ end }}

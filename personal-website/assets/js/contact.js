@@ -16,7 +16,18 @@
     button.disabled = true;
 
     const data = new FormData(form);
-    const token = data.get("cf-turnstile-response");
+    let token = data.get("cf-turnstile-response");
+
+    if (!token && typeof window.loadTurnstile === "function") {
+      window.loadTurnstile();
+      status.textContent = "Completing verification…";
+      const started = Date.now();
+      while (!token && Date.now() - started < 10000) {
+        await new Promise((resolve) => setTimeout(resolve, 250));
+        const field = form.querySelector('input[name="cf-turnstile-response"]');
+        token = field ? field.value : "";
+      }
+    }
 
     if (!token) {
       status.textContent = "Please complete the Turnstile verification.";
