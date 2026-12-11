@@ -1,7 +1,7 @@
 # Path 2B/2C — Search, Cloudflare Previews & Analytics
 
 Date: 2026-12-11
-Status: Implemented and deployed (`55baa9d`); preview URL verification in progress
+Status: Implemented and deployed (`33c7ff7`); search and preview URLs verified
 Baseline: `main` at `9cdbc38`
 
 ## Intent
@@ -47,5 +47,5 @@ Cloudflare Web Analytics alongside the existing PostHog instrumentation.
 
 ## Preview verification
 
-- A follow-up PR verifies the `preview-url` output and sticky comment now that production
-  has `preview_urls = true`.
+- Verified with PR #5: `https://pr-5-personal-website.timefractal.workers.dev`. The
+  `Preview` workflow created the preview and posted a sticky URL comment on the PR.
