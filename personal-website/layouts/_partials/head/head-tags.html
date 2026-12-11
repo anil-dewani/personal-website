@@ -1,21 +1,9 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta11/dist/css/tabler.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-latin-wght-normal-v1.woff2" as="font" type="font/woff2" crossorigin>
+{{ $tabler := resources.Get "vendor/tabler/tabler.min.css" | fingerprint }}
+<link rel="stylesheet" href="{{ $tabler.RelPermalink }}" integrity="{{ $tabler.Data.Integrity }}">
+{{ $site := resources.Get "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $site.RelPermalink }}" integrity="{{ $site.Data.Integrity }}">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link href="/css/small-alerts.css" rel="stylesheet">
-
-<style>
-  body {
-    --tblr-font-sans-serif: 'Inter';
-  }
-
-  @media (min-width: 768px) {
-    #navbar-menu {
-      padding-left: 90px;
-    }
-  }
-</style>
 {{ if not hugo.IsServer }}
 <!-- posthog integration-->
 <script>

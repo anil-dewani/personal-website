@@ -1,0 +1,17 @@
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-latin-wght-normal-v1.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  --tblr-font-sans-serif: 'Inter';
+}
+
+@media (min-width: 768px) {
+  #navbar-menu {
+    padding-left: 90px;
+  }
+}
