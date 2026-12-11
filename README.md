@@ -1,14 +1,48 @@
-#### Personal Website made using the JAMStack Approach
+# Personal Website
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+Personal portfolio, blog, and photography gallery, built with Hugo and deployed as
+Cloudflare Workers static assets.
 
+## Stack
 
+- Hugo 0.172.0 (standard edition)
+- Tabler UI kit (loaded from CDN)
+- Cloudflare Workers static assets
+- GitHub Actions for CI/CD
 
-This is repository for my personal website which is made using the JAMStack approach and gets synced with cloudflare workers in plain html, it helps acheive blinking fast speed and web performance utilising the large cloudflare networks via their caching tunnels. Basically, its like hosting the whole website on a CDN.
+## Structure
 
-Tools utilised:
-- hugo v0.101.0
-- tabler.io HTML Template
-- cloudflare workers
+- `personal-website/` — Hugo site (content, layouts, static assets)
+- `wrangler.toml` — Workers static-assets configuration
+- `.github/workflows/deploy.yml` — build + deploy on push to `main`
+- `.github/workflows/build.yml` — build-only check for pull requests
 
-Aim of the website is to host my work portfolio and my blog!
+## Local development
+
+```bash
+cd personal-website
+hugo server
+```
+
+Build production output:
+
+```bash
+cd personal-website
+hugo --minify
+```
+
+The output is written to `personal-website/public/`.
+
+## Deployment
+
+Pushes to `main` trigger `.github/workflows/deploy.yml`, which builds the site with
+Hugo and deploys `personal-website/public/` with Wrangler.
+
+Required repository secret:
+
+- `CF_API_TOKEN` — Cloudflare API token with **Workers Scripts:Edit** and
+  **Account:Read** (the route uses `zone_name`).
+
+## License
+
+MIT — see `LICENSE.md`.

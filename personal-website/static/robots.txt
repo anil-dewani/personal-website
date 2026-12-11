@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anildewani.com/sitemap.xml

@@ -2,7 +2,7 @@ account_id = "c62a30c6a27e44f71d9e6a33788f9c76"
 name = "personal-website"
 workers_dev = false
 route = { pattern = "anildewani.com/*", zone_name = "anildewani.com" }
-compatibility_date = "2026-09-07"
+compatibility_date = "2026-12-11"
 
 [assets]
 directory = "./personal-website/public"

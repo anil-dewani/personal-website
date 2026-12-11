@@ -148,3 +148,6 @@ personal-website/public/
 personal-website/resources/
 .hugo_build.lock
 .DS_Store
+
+### Wrangler ###
+.wrangler/
