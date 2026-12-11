@@ -1,3 +1,16 @@
+{{ if and .IsSection (eq .Section "photography") }}
+  {{ with index hugo.Data.photography 0 }}
+    {{ with $.Resources.Get (printf "images/%s" .file) }}
+      {{ $img := . }}
+      {{ $orientation := "1" }}
+      {{ with $img.Meta }}{{ with .Exif }}{{ $orientation = printf "%v" .Orientation }}{{ end }}{{ end }}
+      {{ if ne $orientation "1" }}{{ $img = $img.Filter images.AutoOrient }}{{ end }}
+      {{ $candidate := $img.Resize "600x webp" }}
+      {{ if gt $img.Width 900 }}{{ $candidate = $img.Resize "900x webp" }}{{ end }}
+      <link rel="preload" as="image" href="{{ $candidate.RelPermalink }}" media="(max-width: 991px)" fetchpriority="high">
+    {{ end }}
+  {{ end }}
+{{ end }}
 <link rel="preload" href="/fonts/inter-latin-wght-normal-v1.woff2" as="font" type="font/woff2" crossorigin>
 {{ $tabler := resources.Get "vendor/tabler/tabler.min.css" | fingerprint }}
 <link rel="stylesheet" href="{{ $tabler.RelPermalink }}" integrity="{{ $tabler.Data.Integrity }}">
