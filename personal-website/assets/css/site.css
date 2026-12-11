@@ -23,3 +23,8 @@ body {
 .navbar-nav .nav-link-title {
   white-space: nowrap;
 }
+
+p a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

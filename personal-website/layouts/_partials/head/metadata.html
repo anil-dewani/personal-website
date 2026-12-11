@@ -6,6 +6,7 @@
 {{ $description = .Params.Description }}
 {{ else }}
 {{ $description = .Summary }}
+{{ if not $description }}{{ $description = .Site.Params.Description }}{{ end }}
 {{ end }}
 
 {{ else if .Params.Description }}
