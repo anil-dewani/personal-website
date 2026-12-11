@@ -6,7 +6,7 @@
       <div class="card card-lg">
         <div class="card-body">
           <div class="markdown">
-            <h1> {{ .Params.title }} </h1>
+            <h1> {{ .Title }} </h1>
             <p style="padding-top:5px;font-size:12px;">
               {{ .Params.read_time }} read
             </p>
@@ -22,7 +22,7 @@
 
               var disqus_config = function () {
                 this.page.url = "{{ .Permalink }}";
-                this.page.identifier = "{{ .Params.title | urlize }}";
+                this.page.identifier = "{{ .Title | urlize }}";
               };
 
               (function () { // DON'T EDIT BELOW THIS LINE

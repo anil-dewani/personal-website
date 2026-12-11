@@ -1,5 +1,5 @@
 baseURL = 'https://anildewani.com/'
-languageCode = 'en-us'
+locale = 'en-US'
 title = "Anil Dewani"
 
 [Params]

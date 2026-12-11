@@ -1,4 +1,4 @@
 ---
 title: "My Photography Gallery"
-type: "photograpy"
+type: "photography"
 ---
