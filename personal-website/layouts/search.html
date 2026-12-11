@@ -1,0 +1,21 @@
+{{ define "main" }}
+<div class="container-xl">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <h1 class="mb-3">Search</h1>
+      {{ with site.SearchClient }}
+        {{ $client := . }}
+        {{ if not hugo.IsDevelopment }}{{ $client = $client | minify | fingerprint }}{{ end }}
+        <input type="search" class="form-control" data-search-client="{{ $client.RelPermalink }}"
+          placeholder="Search blog posts…" autocomplete="off" aria-label="Search blog posts">
+      {{ else }}
+        <p class="text-muted">Search is not enabled.</p>
+      {{ end }}
+      <div id="search-status" class="text-muted small mt-2" aria-live="polite"></div>
+      <div id="search-results" class="list-group mt-3"></div>
+    </div>
+  </div>
+</div>
+{{ $searchJS := resources.Get "js/search.js" | minify | fingerprint }}
+<script src="{{ $searchJS.RelPermalink }}" integrity="{{ $searchJS.Data.Integrity }}" defer></script>
+{{ end }}

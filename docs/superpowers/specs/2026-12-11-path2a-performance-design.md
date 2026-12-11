@@ -1,7 +1,7 @@
 # Path 2A — Performance, Design & SEO Upgrade
 
 Date: 2026-12-11
-Status: Implemented (pending deploy)
+Status: Implemented and deployed (`9cdbc38`)
 Baseline: `main` at `ed1add4`
 
 ## Intent

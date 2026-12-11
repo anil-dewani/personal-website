@@ -21,7 +21,25 @@ Cloudflare Workers static assets.
 
 - The photography gallery is data-driven from `personal-website/data/photography.yaml`.
 - Gallery thumbnails and full-size images are generated as WebP at build time.
-- Blog images are served locally from `personal-website/static/blog-images/`.
+- Blog images are served locally from `personal-website/assets/blog-images/` and processed to WebP.
+
+## Search
+
+The `/search/` page uses Hugo 0.172's built-in client-side search (experimental). The index
+is generated at build time; no external search service is used.
+
+## Pull-request previews
+
+`.github/workflows/preview.yml` builds the site and creates a Cloudflare Workers Preview
+named `pr-<number>` for same-repository pull requests, then posts the URL as a sticky PR
+comment. It uses the same `CF_API_TOKEN` secret. If the action reports a missing account
+ID, add a `CF_ACCOUNT_ID` repository secret and pass it as `accountId`.
+
+## Cloudflare Web Analytics
+
+Enable Web Analytics for the `anildewani.com` zone in the Cloudflare dashboard for
+automatic injection, or set `cloudflare_analytics_token` in `personal-website/hugo.toml`
+for the manual beacon. It runs alongside PostHog.
 
 ## Local development
 
