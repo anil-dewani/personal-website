@@ -85,10 +85,30 @@ async function handleContact(request, env) {
     return json(
       {
         ok: false,
-        error: "Could not send your message right now. Please email contact@anildewani.com directly.",
+        error: emailErrorMessage(code),
       },
       500,
     );
+  }
+}
+
+function emailErrorMessage(code) {
+  switch (code) {
+    case "E_SENDER_DOMAIN_NOT_AVAILABLE":
+    case "E_SENDER_DOMAIN_NOT_CONFIGURED":
+      return "Email sending is not configured for anildewani.com yet. Please email contact@anildewani.com directly for now.";
+    case "E_SENDER_NOT_VERIFIED":
+      return "The sender address is not allowed by the email binding. Please email contact@anildewani.com directly for now.";
+    case "E_RECIPIENT_NOT_ALLOWED":
+    case "E_RECIPIENT_PLAN_RESTRICTED":
+      return "The contact inbox is not verified for email delivery yet. Please email contact@anildewani.com directly for now.";
+    case "E_EMAIL_SENDING_NOT_READY":
+      return "Email delivery is still being configured. Please try again shortly.";
+    case "E_RATE_LIMIT_EXCEEDED":
+    case "E_DAILY_LIMIT_EXCEEDED":
+      return "Too many messages right now. Please try again later.";
+    default:
+      return "Could not send your message right now. Please email contact@anildewani.com directly.";
   }
 }
 
