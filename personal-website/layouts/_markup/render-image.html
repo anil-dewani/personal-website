@@ -1,1 +1,19 @@
-<img src="{{ .Destination | safeURL }}" alt="{{ .Text }}" loading="lazy" {{ with .Title }}title="{{ . }}"{{ end }} />
+{{- $src := .Destination -}}
+{{- $alt := .Text -}}
+{{- $res := false -}}
+{{- if hasPrefix $src "/blog-images/" -}}
+  {{- $res = resources.Get (strings.TrimPrefix "/" $src) -}}
+{{- else if and (not (hasPrefix $src "http")) (not (hasPrefix $src "/")) -}}
+  {{- $res = .Page.Resources.GetMatch $src -}}
+{{- end -}}
+{{- if $res -}}
+  {{- $small := $res.Resize "800x webp" -}}
+  {{- $srcset := printf "%s 800w" $small.RelPermalink -}}
+  {{- if gt $res.Width 800 -}}
+    {{- $large := $res.Resize "1600x webp" -}}
+    {{- $srcset = printf "%s 800w, %s %dw" $small.RelPermalink $large.RelPermalink $large.Width -}}
+  {{- end -}}
+  <img src="{{ $small.RelPermalink }}" srcset="{{ $srcset }}" sizes="(max-width: 800px) 100vw, 800px" width="{{ $small.Width }}" height="{{ $small.Height }}" alt="{{ $alt }}" {{ if eq .Ordinal 0 }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- else -}}
+  <img src="{{ $src | safeURL }}" alt="{{ $alt }}" {{ if eq .Ordinal 0 }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- end -}}

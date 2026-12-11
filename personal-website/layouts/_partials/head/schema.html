@@ -1,0 +1,29 @@
+{{- if .IsPage -}}
+  {{- $modified := .Lastmod -}}
+  {{- if $modified.IsZero -}}{{- $modified = .Date -}}{{- end -}}
+  {{- $author := dict "@type" "Person" "name" .Site.Params.coder_name "url" .Site.BaseURL -}}
+  {{- $schema := dict
+    "@context" "https://schema.org"
+    "@type" "BlogPosting"
+    "headline" .Title
+    "description" (.Summary | plainify)
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" ($modified.Format "2006-01-02T15:04:05Z07:00")
+    "author" $author
+    "image" (absURL "/og.jpg")
+    "mainEntityOfPage" .Permalink
+  -}}
+  <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{- else -}}
+  {{- $sameAs := slice .Site.Params.github_link .Site.Params.linkedin_link -}}
+  {{- $schema := dict
+    "@context" "https://schema.org"
+    "@type" "Person"
+    "name" .Site.Params.coder_name
+    "jobTitle" .Site.Params.designation
+    "description" .Site.Params.description
+    "url" .Site.BaseURL
+    "sameAs" $sameAs
+  -}}
+  <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{- end -}}

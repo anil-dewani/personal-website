@@ -9,6 +9,7 @@
   {{ partial "opengraph.html" . }}
   {{ partial "twitter_cards.html" . }}
   {{ partial "head/head-tags.html" . }}
+  {{ partial "head/schema.html" . }}
 </head>
 
 <body class="layout-boxed theme-light">
@@ -17,6 +18,7 @@
     {{ partial "header/site-navigation.html" . }}
     <div class="page-wrapper">
       <div class="page-body">
+        {{ if not .IsPage }}<h1 class="visually-hidden">{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}</h1>{{ end }}
         {{ block "main" . }}
         {{ end }}
       </div>

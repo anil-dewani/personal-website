@@ -13,7 +13,7 @@
             </div>
             <div class="col">
               <h4 class="card-title m-0">
-                <a href="#">Canon 7D</a>
+                <span>Canon 7D</span>
               </h4>
               <div class="text-muted">
                 85mm f1.8 Lens </br>
@@ -30,7 +30,7 @@
     <div class="col-md-6">
 
     </div>
-    {{ range hugo.Data.photography }}
+    {{ range $list_index, $entry := hugo.Data.photography }}
     {{ $entry := . }}
     {{ with $page.Resources.Get (printf "images/%s" $entry.file) }}
     {{ $img := . }}
@@ -39,8 +39,8 @@
     {{ if gt $img.Width 1600 }}{{ $full = $img.Resize "1600x webp" }}{{ end }}
     <div class="col-sm-6 col-lg-4">
       <div class="card card-sm">
-        <a href="{{ $full.RelPermalink }}" target="_blank" class="d-block"><img src="{{ $thumb.RelPermalink }}"
-            width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" loading="lazy" alt="{{ $entry.title }}"
+        <a href="{{ $full.RelPermalink }}" target="_blank" rel="noopener" class="d-block"><img src="{{ $thumb.RelPermalink }}"
+            width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" {{ if lt $list_index 3 }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }} alt="{{ $entry.title }}"
             class="card-img-top"></a>
         <div class="card-body">
           <div class="d-flex align-items-center">
@@ -49,20 +49,12 @@
               <div>{{ $entry.title }}</div>
               <div class="text-muted">{{ $entry.location }}</div>
             </div>
-            <div class="ms-auto">
-              <a href="#" class="text-muted">
-                <!-- Download SVG icon from http://tabler-icons.io/i/eye -->
-
-              </a>
-              <a href="#" class="ms-3 text-muted">
-                <!-- Download SVG icon from http://tabler-icons.io/i/heart -->
-
-              </a>
-            </div>
           </div>
         </div>
       </div>
     </div>
+    {{ else }}
+      {{ errorf "missing gallery image %s" $entry.file }}
     {{ end }}
     {{ end }}
   </div>

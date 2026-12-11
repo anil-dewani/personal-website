@@ -4,7 +4,7 @@ date: 2022-08-22T21:51:40+05:30
 summary: "There is always a right way to code and wrong way to code, after having dwelled into various projects and scenarios - I've collected various sets of laws/philosophies to abide, for making my code resilient and more aligned towards the industry standards"
 cover_photo: "/rectangle/coding-philosophy-cover.jpeg"
 images:
-  - "/rectangle/coding-philosophy-cover.jpeg"
+  - "/og.jpg"
 ---
 
 

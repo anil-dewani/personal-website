@@ -1,23 +1,20 @@
 baseURL = 'https://anildewani.com/'
 locale = 'en-US'
 title = "Anil Dewani"
+disableKinds = ["taxonomy", "term"]
 
 [Params]
 website_logo = "/anil-dewani-logo.png"
-images = ["/rectangle/coding-philosophy-cover.jpeg"]
+images = ["/og.jpg"]
 coder_photo = "/photoofme.jpeg"
 coder_name = "Anil Dewani"
 coder_bio = "Developer, Tinkerer, Enterprenuer"
-coding_philosophy_link = "/blog/my-coding-philosophy/"
 
 description = "Anil Dewani is an senior developer with a passion for open source and photography. He is a computer engineer by profession and has a keen interest in web development, devops, and photography."
 designation = "Computer Engineer"
 lives_at = "Ahemdabad, Gujarat"
 birth_date = "03rd Nov, 1990"
 hobbies = "Photography"
-contact = "contact@anildewani.com"
-secure_contact = "xmpp@anildewani.com"
-pgp_key = "pgp key here"
 soft_skills = "Fluent Communication & Cognitive Flexibility"
 
 
@@ -30,10 +27,6 @@ instagram_link = "https://www.instagram.com/madbytes/"
 skillsets_link = "/about/"
 dotfiles_link = "https://github.com/anil-dewani/dotfiles"
 photography_link = "/photography/"
-homepage_header = "This is header"
-homepage_sub_header = "This is sub header"
-
-homepage_paragraph = "This is paragraph"
 
 posthog_key = "phc_4gqVuOVIDhBzWXAnyRDJAfc6ULJMw73P62nSSgnQ3Bo"
 crisp_website_id = "86f83a88-37ae-41ee-9591-2001bf08ac16"
