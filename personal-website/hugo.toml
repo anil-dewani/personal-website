@@ -126,10 +126,12 @@ unsafe = true
 
 [search]
   enable = true
+  fragments = true
   [search.fields]
     title = 5
     summary = 2
     content = 1
+    headings = 2
   [[search.includes]]
     kind = 'page'
   [[search.excludes]]

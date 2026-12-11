@@ -28,7 +28,14 @@
       </div>
     </div>
     <div class="col-md-6">
-
+      <div class="card">
+        <div class="card-body">
+          <label class="form-label" for="photo-filter">Filter by location</label>
+          <select id="photo-filter" class="form-select" aria-label="Filter photos by location">
+            <option value="">All locations</option>
+          </select>
+        </div>
+      </div>
     </div>
     {{ range $list_index, $entry := hugo.Data.photography }}
     {{ $entry := . }}
@@ -37,16 +44,23 @@
     {{ $orientation := "1" }}
     {{ with $img.Meta }}{{ with .Exif }}{{ $orientation = printf "%v" .Orientation }}{{ end }}{{ end }}
     {{ if ne $orientation "1" }}{{ $img = $img.Filter images.AutoOrient }}{{ end }}
+    {{ $camera := "" }}
+    {{ $date := "" }}
+    {{ with $img.Meta }}{{ with .Exif }}
+      {{ $camera = printf "%s %s" (.Make | default "") (.Model | default "") }}
+      {{ with .DateTimeOriginal }}{{ $date = substr (replace . ":" "-") 0 10 }}{{ end }}
+    {{ end }}{{ end }}
     {{ $small := $img.Resize "300x webp" }}
     {{ $thumb := $img.Resize "600x webp" }}
     {{ $srcset := printf "%s 300w, %s 600w" $small.RelPermalink $thumb.RelPermalink }}
     {{ if gt $img.Width 900 }}{{ $large := $img.Resize "900x webp" }}{{ $srcset = printf "%s, %s 900w" $srcset $large.RelPermalink }}{{ end }}
     {{ $full := $img.Process "webp" }}
     {{ if gt $img.Width 1600 }}{{ $full = $img.Resize "1600x webp" }}{{ end }}
-    <div class="col-sm-6 col-lg-4">
+    <div class="col-sm-6 col-lg-4" data-gallery-card data-location="{{ $entry.location }}">
       <div class="card card-sm">
         <a href="{{ $full.RelPermalink }}" target="_blank" rel="noopener" class="d-block" data-lightbox
-          data-full="{{ $full.RelPermalink }}" data-title="{{ $entry.title }}" data-location="{{ $entry.location }}">
+          data-full="{{ $full.RelPermalink }}" data-title="{{ $entry.title }}" data-location="{{ $entry.location }}"
+          data-camera="{{ $camera }}" data-date="{{ $date }}">
           <img src="{{ $thumb.RelPermalink }}" srcset="{{ $srcset }}"
             sizes="(max-width: 575px) 100vw, (max-width: 991px) 50vw, 33vw" width="{{ $thumb.Width }}"
             height="{{ $thumb.Height }}" {{ if lt $list_index 3 }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }}

@@ -5,6 +5,7 @@ summary: "There is always a right way to code and wrong way to code, after havin
 cover_photo: "/rectangle/coding-philosophy-cover.jpeg"
 images:
   - "/og.jpg"
+lastmod: 2022-08-22T21:51:40+05:30
 ---
 
 

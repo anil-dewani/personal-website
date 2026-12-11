@@ -125,3 +125,48 @@ p a {
 body:has(.photo-lightbox[open]) {
   overflow: hidden;
 }
+
+[hidden] {
+  display: none !important;
+}
+
+.table-of-contents nav > ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.table-of-contents ul ul {
+  padding-left: 1rem;
+}
+
+.table-of-contents a {
+  display: block;
+  padding: 0.35rem 0;
+  text-decoration: none;
+}
+
+.table-of-contents a:hover {
+  text-decoration: underline;
+}
+
+.markdown pre {
+  position: relative;
+}
+
+.code-copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  border: 0;
+  border-radius: 4px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.75rem;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  cursor: pointer;
+}
+
+.code-copy:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
