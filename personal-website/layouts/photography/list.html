@@ -63,7 +63,7 @@
           data-camera="{{ $camera }}" data-date="{{ $date }}">
           <img src="{{ $thumb.RelPermalink }}" srcset="{{ $srcset }}"
             sizes="(max-width: 575px) 100vw, (max-width: 991px) 50vw, 33vw" width="{{ $thumb.Width }}"
-            height="{{ $thumb.Height }}" {{ if lt $list_index 3 }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }}
+            height="{{ $thumb.Height }}" {{ if eq $list_index 0 }}loading="eager" fetchpriority="high"{{ else if lt $list_index 3 }}loading="eager"{{ else }}loading="lazy"{{ end }}
             decoding="async" alt="{{ $entry.title }}" class="card-img-top">
         </a>
         <div class="card-body">
