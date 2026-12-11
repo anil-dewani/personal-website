@@ -46,11 +46,20 @@
             title.className = "fw-bold";
             title.textContent = hit.title || hit.url;
 
+            const crumbs = Array.isArray(hit.localCrumbs) && hit.localCrumbs.length
+              ? hit.localCrumbs.join(" › ")
+              : "";
+            const crumb = document.createElement("div");
+            crumb.className = "text-muted small";
+            crumb.textContent = crumbs;
+
             const snippet = document.createElement("div");
             snippet.className = "text-muted small";
             snippet.textContent = hit.snippet || "";
 
-            link.append(title, snippet);
+            link.append(title);
+            if (crumbs) link.append(crumb);
+            link.append(snippet);
             return link;
           }),
         );
@@ -60,5 +69,18 @@
         console.error(error);
       }
     }, 150);
+  });
+
+  const initial = new URLSearchParams(window.location.search).get("q");
+  if (initial) {
+    input.value = initial;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && document.activeElement !== input) {
+      event.preventDefault();
+      input.focus();
+    }
   });
 })();

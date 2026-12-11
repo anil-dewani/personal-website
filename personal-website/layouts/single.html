@@ -66,6 +66,31 @@
 
           {{ partial "sidebars/profile.html" . }}
         </div>
+
+        {{ with .TableOfContents }}
+        <div class="col-md-6 col-lg-12">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="h4 card-title">On this page</h2>
+            </div>
+            <div class="card-body table-of-contents">{{ . }}</div>
+          </div>
+        </div>
+        {{ end }}
+
+        <div class="col-md-6 col-lg-12">
+          <div class="card">
+            <div class="card-body">
+              <h2 class="h4">Share this post</h2>
+              <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-sm btn-outline-primary" href="https://twitter.com/intent/tweet?url={{ .Permalink | urlquery }}&amp;text={{ .Title | urlquery }}" target="_blank" rel="noopener">X</a>
+                <a class="btn btn-sm btn-outline-primary" href="https://www.linkedin.com/sharing/share-offsite/?url={{ .Permalink | urlquery }}" target="_blank" rel="noopener">LinkedIn</a>
+                <a class="btn btn-sm btn-outline-primary" href="mailto:?subject={{ .Title | urlquery }}&amp;body={{ .Permalink | urlquery }}">Email</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <center>
           <h2 class="h3 mb-3">Recent Blog Posts!</h2>
         </center>
@@ -97,4 +122,6 @@
   </div>
 </div>
 
+{{ $copyJS := resources.Get "js/code-copy.js" | minify | fingerprint }}
+<script src="{{ $copyJS.RelPermalink }}" integrity="{{ $copyJS.Data.Integrity }}" defer></script>
 {{end}}

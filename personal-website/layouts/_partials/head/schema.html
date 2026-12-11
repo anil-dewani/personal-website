@@ -14,6 +14,12 @@
     "mainEntityOfPage" .Permalink
   -}}
   <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+  {{- $crumbs := slice
+    (dict "@type" "ListItem" "position" 1 "name" "Home" "item" (absURL "/"))
+    (dict "@type" "ListItem" "position" 2 "name" "Blog" "item" (absURL "/blog/"))
+    (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink) -}}
+  {{- $breadcrumb := dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $crumbs -}}
+  <script type="application/ld+json">{{ $breadcrumb | jsonify | safeJS }}</script>
 {{- else -}}
   {{- $sameAs := slice .Site.Params.github_link .Site.Params.linkedin_link -}}
   {{- $schema := dict
@@ -26,4 +32,9 @@
     "sameAs" $sameAs
   -}}
   <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+  {{- if .IsHome -}}
+    {{- $searchAction := dict "@type" "SearchAction" "target" (printf "%s?q={search_term_string}" (absURL "/search/")) "query-input" "required name=search_term_string" -}}
+    {{- $website := dict "@context" "https://schema.org" "@type" "WebSite" "name" .Site.Title "url" .Site.BaseURL "potentialAction" $searchAction -}}
+    <script type="application/ld+json">{{ $website | jsonify | safeJS }}</script>
+  {{- end -}}
 {{- end -}}
