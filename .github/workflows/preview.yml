@@ -39,6 +39,10 @@ jobs:
           wranglerVersion: "4.173.1"
           command: preview --name pr-${{ github.event.pull_request.number }}
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          secrets: |
+            TURNSTILE_SECRET_KEY
+        env:
+          TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
 
       - name: Comment preview URL
         if: steps.preview.outputs.preview-url != ''

@@ -1,4 +1,4 @@
-{{- if .IsPage -}}
+{{- if and .IsPage (eq .Section "blog") -}}
   {{- $modified := .Lastmod -}}
   {{- if $modified.IsZero -}}{{- $modified = .Date -}}{{- end -}}
   {{- $author := dict "@type" "Person" "name" .Site.Params.coder_name "url" .Site.BaseURL -}}

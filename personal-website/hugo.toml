@@ -33,6 +33,7 @@ crisp_website_id = "86f83a88-37ae-41ee-9591-2001bf08ac16"
 disqus_shortname = "solution-coder"
 # Leave empty when the zone's automatic Cloudflare Web Analytics injection is enabled.
 cloudflare_analytics_token = ""
+turnstile_site_key = "0x4AAAAAAGqqvNPy4-qG4bEq"
 
 arsenal_list = [
   "Web-Application Development",
@@ -133,3 +134,5 @@ unsafe = true
     kind = 'page'
   [[search.excludes]]
     path = '/search/**'
+  [[search.excludes]]
+    path = '/contact/**'

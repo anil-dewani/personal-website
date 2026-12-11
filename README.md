@@ -41,6 +41,17 @@ Enable Web Analytics for the `anildewani.com` zone in the Cloudflare dashboard f
 automatic injection, or set `cloudflare_analytics_token` in `personal-website/hugo.toml`
 for the manual beacon. It runs alongside PostHog.
 
+## Contact form
+
+`/contact/` posts to `/api/contact`, a Worker route that verifies Cloudflare Turnstile and
+sends the message through Cloudflare Email Service to the verified
+`contact@anildewani.com` destination. The `TURNSTILE_SECRET_KEY` repository secret is
+bound to the Worker on deploy. The sender is `website@anildewani.com` (change
+`MAIL_FROM` in `wrangler.toml`); the domain must be onboarded for Email Sending.
+
+The Turnstile widget must include `anildewani.com` and any preview hostname you want to
+test, such as `pr-<number>-personal-website.timefractal.workers.dev`.
+
 ## Local development
 
 ```bash

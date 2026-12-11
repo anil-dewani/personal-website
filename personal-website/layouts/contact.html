@@ -1,0 +1,65 @@
+{{ define "main" }}
+<div class="container-xl">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <h1 class="mb-3">Contact</h1>
+      <p class="text-muted">Send me a message and I’ll get back to you at the email address you provide.</p>
+
+      {{ if site.Params.turnstile_site_key }}
+      <form id="contact-form" class="card" novalidate>
+        <div class="card-body">
+          <div class="mb-3">
+            <label class="form-label" for="contact-name">Name</label>
+            <input class="form-control" id="contact-name" name="name" type="text" maxlength="100"
+              autocomplete="name" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="contact-email">Email</label>
+            <input class="form-control" id="contact-email" name="email" type="email" maxlength="254"
+              autocomplete="email" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="contact-message">Message</label>
+            <textarea class="form-control" id="contact-message" name="message" rows="6" maxlength="5000"
+              required></textarea>
+          </div>
+          <div class="d-none" aria-hidden="true">
+            <label for="contact-website">Website</label>
+            <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="mb-3">
+            <div class="cf-turnstile" id="turnstile-widget"
+              data-sitekey="{{ site.Params.turnstile_site_key }}" data-action="contact"></div>
+          </div>
+          <button class="btn btn-primary" type="submit">Send message</button>
+          <div id="contact-status" class="mt-3" role="status" aria-live="polite"></div>
+        </div>
+      </form>
+      {{ else }}
+      <p>Email <a href="mailto:contact@anildewani.com">contact@anildewani.com</a>.</p>
+      {{ end }}
+
+      <p class="text-muted small mt-3">
+        This site is protected by Cloudflare Turnstile. Or email
+        <a href="mailto:contact@anildewani.com">contact@anildewani.com</a> directly.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.onTurnstileLoad = function () {
+    const element = document.getElementById("turnstile-widget");
+    if (!element || !window.turnstile) return;
+    window.contactWidgetId = window.turnstile.render(element, {
+      sitekey: element.dataset.sitekey,
+      action: "contact",
+      theme: "light",
+    });
+  };
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit"
+  async defer></script>
+{{ $contactJS := resources.Get "js/contact.js" | minify | fingerprint }}
+<script src="{{ $contactJS.RelPermalink }}" integrity="{{ $contactJS.Data.Integrity }}" defer></script>
+{{ end }}
