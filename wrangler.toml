@@ -1,5 +1,6 @@
 account_id = "c62a30c6a27e44f71d9e6a33788f9c76"
 name = "personal-website"
+main = "worker/index.js"
 workers_dev = false
 preview_urls = true
 route = { pattern = "anildewani.com/*", zone_name = "anildewani.com" }
@@ -7,6 +8,18 @@ compatibility_date = "2026-12-11"
 
 [assets]
 directory = "./personal-website/public"
+binding = "ASSETS"
 not_found_handling = "404-page"
+
+[[send_email]]
+name = "EMAIL"
+destination_address = "contact@anildewani.com"
+
+[vars]
+MAIL_FROM = "website@anildewani.com"
+TURNSTILE_HOSTNAMES = "anildewani.com,www.anildewani.com"
+
+[observability]
+enabled = true
 
 [previews]
