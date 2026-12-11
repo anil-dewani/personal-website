@@ -39,6 +39,9 @@ jobs:
         working-directory: ./personal-website
         run: hugo --minify --gc --printPathWarnings
 
+      - name: Verify purged Tabler CSS
+        run: python3 scripts/check-tabler.py
+
       - name: Verify photo orientation
         run: |
           python3 - <<'PY'
