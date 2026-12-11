@@ -53,18 +53,31 @@ jobs:
           print("photo orientation ok")
           PY
 
+      - name: Write preview secrets
+        env:
+          TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+
+          path = os.environ["RUNNER_TEMP"] + "/preview-secrets.json"
+          with open(path, "w") as handle:
+              json.dump({"TURNSTILE_SECRET_KEY": os.environ["TURNSTILE_SECRET_KEY"]}, handle)
+          PY
+
       - name: Create preview
         id: preview
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
           apiToken: ${{ secrets.CF_API_TOKEN }}
           wranglerVersion: "4.173.1"
-          command: preview --name pr-${{ github.event.pull_request.number }}
+          command: preview --name pr-${{ github.event.pull_request.number }} --secrets-file ${{ runner.temp }}/preview-secrets.json
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          secrets: |
-            TURNSTILE_SECRET_KEY
-        env:
-          TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
+
+      - name: Remove preview secrets
+        if: always()
+        run: rm -f "$RUNNER_TEMP/preview-secrets.json"
 
       - name: Comment preview URL
         if: steps.preview.outputs.preview-url != ''
