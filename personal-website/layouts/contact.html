@@ -55,6 +55,14 @@
       sitekey: element.dataset.sitekey,
       action: "contact",
       theme: "light",
+      "error-callback": function () {
+        const status = document.getElementById("contact-status");
+        if (status) {
+          status.textContent = "Verification is unavailable on this host. Please use anildewani.com/contact/.";
+          status.classList.add("text-danger");
+        }
+        return true;
+      },
     });
   };
 </script>

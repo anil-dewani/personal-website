@@ -50,7 +50,9 @@ bound to the Worker on deploy. The sender is `website@anildewani.com` (change
 `MAIL_FROM` in `wrangler.toml`); the domain must be onboarded for Email Sending.
 
 The Turnstile widget must include `anildewani.com` and any preview hostname you want to
-test, such as `pr-<number>-personal-website.timefractal.workers.dev`.
+test, such as `pr-<number>-personal-website.timefractal.workers.dev`. Preview hosts that
+are not registered on the widget show a verification fallback and point to the production
+contact page.
 
 ## Local development
 
