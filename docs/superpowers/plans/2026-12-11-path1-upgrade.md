@@ -201,8 +201,9 @@ Hugo and deploys `personal-website/public/` with Wrangler.
 
 Required repository secret:
 
-- `CF_API_TOKEN` — Cloudflare API token with **Workers Scripts:Edit** and
-  **Account:Read** (the route uses `zone_name`).
+- `CF_API_TOKEN` — Cloudflare API token with **Account → Workers Scripts:Edit**,
+  **Zone → Zone:Read**, and **Zone → Workers Routes:Edit** (the **Edit Cloudflare
+  Workers** template covers these).
 
 ## License
 

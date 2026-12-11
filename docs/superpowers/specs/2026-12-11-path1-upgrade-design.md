@@ -65,8 +65,10 @@ deployment. Do **not** touch the uncommitted rewrite in the primary worktree
 - The project has no Sass, so the standard Hugo binary is sufficient.
 - `_headers` applies to static-asset responses only; Worker-generated responses would need
   headers in code (there is no Worker script here).
-- The `CF_API_TOKEN` secret must have `Workers Scripts:Edit` and, because the route uses
-  `zone_name`, `Account:Read`. This cannot be verified from the repository.
+- The `CF_API_TOKEN` secret must have Account → Workers Scripts:Edit, Zone → Zone:Read
+  (Wrangler resolves the `zone_name` route), and Zone → Workers Routes:Edit; the
+  **Edit Cloudflare Workers** token template covers these. This cannot be verified from
+  the repository.
 - Keep the `anildewani.com/*` route, `workers_dev = false`, and `404-page` behavior.
 - `robots.txt`, `_headers`, and `.assetsignore` placed in `static/` are emitted into
   `public/` by Hugo (verified in a temp build).
