@@ -27,7 +27,7 @@ jobs:
 
       - name: Build
         working-directory: ./personal-website
-        run: hugo --minify --gc
+        run: hugo --minify --gc --printPathWarnings
 
       - name: Publish to Cloudflare
         uses: cloudflare/wrangler-action@v4.1.3

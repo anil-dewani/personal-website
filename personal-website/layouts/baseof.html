@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  {{ partial "head/metadata.html" . }}
+  <title>{{ if .IsHome }}Home - {{ else }}{{ if .Page.Title }}{{ .Page.Title }} - {{ end }}{{ end }}{{ .Site.Title }}
+  </title>
+
+  {{ partial "opengraph.html" . }}
+  {{ partial "twitter_cards.html" . }}
+  {{ partial "head/head-tags.html" . }}
+</head>
+
+<body class="layout-boxed theme-light">
+
+  <div class="page">
+    {{ partial "header/site-navigation.html" . }}
+    <div class="page-wrapper">
+      <div class="page-body">
+        {{ block "main" . }}
+        {{ end }}
+      </div>
+    </div>
+
+    {{ partial "footer/scripts.html" . }}
+    {{ partial "footer/site-footer.html" . }}
+  </div>
+
+</body>
+
+</html>

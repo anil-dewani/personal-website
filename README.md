@@ -17,6 +17,12 @@ Cloudflare Workers static assets.
 - `.github/workflows/deploy.yml` — build + deploy on push to `main`
 - `.github/workflows/build.yml` — build-only check for pull requests
 
+## Site notes
+
+- The photography gallery is data-driven from `personal-website/data/photography.yaml`.
+- Gallery thumbnails and full-size images are generated as WebP at build time.
+- Blog images are served locally from `personal-website/static/blog-images/`.
+
 ## Local development
 
 ```bash

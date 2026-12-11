@@ -1,8 +1,8 @@
 ---
 title: "Ways to super secure your linux server"
+date: 2022-08-22T21:51:40+05:30
 summary: "Since most of the code we write is hosted on unix like operating systems - I will share some of the methods I use to secure my linux servers using various tweaks, tools and configurations"
 cover_photo: "/rectangle/cyber-security.jpg"
-read_time: "5 min"
 draft: true
 ---
 

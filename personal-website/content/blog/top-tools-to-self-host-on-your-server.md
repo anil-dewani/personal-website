@@ -1,8 +1,8 @@
 ---
 title: "Tools which I self-host on my server"
+date: 2022-08-22T21:51:40+05:30
 summary: "I admire the process of self-hosting open source tools on my own server and being in total control of my own data. This also becomes a learning process as I have to maintain various different types of code-base on my server"
 cover_photo: "/rectangle/self-hosted.jpg"
-read_time: "12 min"
 draft: true 
 ---
 

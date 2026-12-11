@@ -1,4 +1,5 @@
 {{ define "main" }}
+{{ $page := . }}
 
 <div class="container-xl">
   <div class="row row-cards">
@@ -29,17 +30,24 @@
     <div class="col-md-6">
 
     </div>
-    {{ range $list_index, $list_value := .Site.Params.photography_titles }}
+    {{ range hugo.Data.photography }}
+    {{ $entry := . }}
+    {{ with $page.Resources.Get (printf "images/%s" $entry.file) }}
+    {{ $img := . }}
+    {{ $thumb := $img.Fill "600x400 webp" }}
+    {{ $full := $img.Process "webp" }}
+    {{ if gt $img.Width 1600 }}{{ $full = $img.Resize "1600x webp" }}{{ end }}
     <div class="col-sm-6 col-lg-4">
       <div class="card card-sm">
-        <a href="{{ index $.Site.Params.photography_full_images $list_index }}" target="_blank" class="d-block"><img
-            src="{{ index $.Site.Params.photography_thumbnails $list_index }}" class="card-img-top"></a>
+        <a href="{{ $full.RelPermalink }}" target="_blank" class="d-block"><img src="{{ $thumb.RelPermalink }}"
+            width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" loading="lazy" alt="{{ $entry.title }}"
+            class="card-img-top"></a>
         <div class="card-body">
           <div class="d-flex align-items-center">
-            <span class="avatar me-3 rounded" style="background-image: url({{ $.Site.Params.coder_photo }})"></span>
+            <span class="avatar me-3 rounded" style="background-image: url({{ $page.Site.Params.coder_photo }})"></span>
             <div>
-              <div>{{ . }}</div>
-              <div class="text-muted">{{ index $.Site.Params.photography_sub_titles $list_index }}</div>
+              <div>{{ $entry.title }}</div>
+              <div class="text-muted">{{ $entry.location }}</div>
             </div>
             <div class="ms-auto">
               <a href="#" class="text-muted">
@@ -55,6 +63,7 @@
         </div>
       </div>
     </div>
+    {{ end }}
     {{ end }}
   </div>
 

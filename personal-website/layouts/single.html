@@ -1,0 +1,105 @@
+{{ define "main" }}
+
+<div class="container-xl">
+  <div class="row row-cards">
+    <div class="col-lg-8">
+      <div class="card card-lg">
+        <div class="card-body">
+          <div class="markdown">
+            <h1> {{ .Title }} </h1>
+            <p style="padding-top:5px;font-size:12px;">
+              {{ .ReadingTime }} min read
+            </p>
+            <br />
+            <div style="line-height: 1.58;margin-bottom: 1rem;margin-top: 1rem;font-size:18px;">
+              {{ .Content }}
+            </div>
+
+            <br />
+
+            {{ if not hugo.IsServer }}
+            <div id="disqus_thread"></div>
+            <script>
+              var disqus_config = function () {
+                this.page.url = "{{ .Permalink }}";
+                this.page.identifier = "{{ .Title | urlize }}";
+              };
+
+              (function () {
+                var loaded = false;
+                var loadDisqus = function () {
+                  if (loaded) return;
+                  loaded = true;
+                  var d = document, s = d.createElement('script');
+                  s.src = 'https://{{ site.Params.disqus_shortname }}.disqus.com/embed.js';
+                  s.setAttribute('data-timestamp', +new Date());
+                  (d.head || d.body).appendChild(s);
+                };
+
+                var thread = document.getElementById('disqus_thread');
+                if ('IntersectionObserver' in window) {
+                  var observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                      if (entry.isIntersecting) {
+                        observer.disconnect();
+                        loadDisqus();
+                      }
+                    });
+                  }, { rootMargin: '200px' });
+                  observer.observe(thread);
+                } else {
+                  loadDisqus();
+                }
+              })();
+            </script>
+            {{ end }}
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+
+      <div class="row row-cards">
+        <div class="col-md-6 col-lg-12">
+
+          {{ partial "sidebars/profile.html" . }}
+        </div>
+        <center>
+          <h3 class="mb-3">Recent Blog Posts!</h3>
+        </center>
+        {{ $currentpageurl := .Permalink}}
+        {{ range (first 3 (first 4 ( where .Site.Pages "Type" "blog" ).ByDate.Reverse ) ) }}
+        {{ if eq .Permalink $currentpageurl }}
+
+        {{ else }}
+        <div class="col-md-6 col-lg-12">
+          <div class="card">
+            <div class="card-status-top bg-primary"></div>
+            <div class="card-img-bottom img-responsive img-responsive-21x9"
+              style="background-image: url({{ .Params.cover_photo }});padding-top:18%;">
+            </div>
+            <div class="card-body">
+              <a class="card-title" href="{{ .Permalink }}"> {{ .Title }}</a>
+              <p class="text-muted">{{ .Summary }}</p>
+            </div>
+            <div class="card-footer">
+              <div class="d-flex">
+                <p style="padding-top:5px;font-size:11px;">
+                  {{ .ReadingTime }} min read
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        {{ end }}
+
+        {{ end }}
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{{end}}
