@@ -1,0 +1,25 @@
+name: Build
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: Build
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3.3.0
+        with:
+          hugo-version: "0.172.0"
+
+      - name: Build
+        working-directory: ./personal-website
+        run: hugo --minify --gc
