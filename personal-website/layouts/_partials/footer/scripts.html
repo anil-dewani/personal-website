@@ -1,2 +1,2 @@
-{{ $tablerJS := resources.Get "vendor/tabler/tabler.min.js" | fingerprint }}
-<script src="{{ $tablerJS.RelPermalink }}" integrity="{{ $tablerJS.Data.Integrity }}" defer></script>
+{{ $navJS := resources.Get "js/nav.js" | minify | fingerprint }}
+<script src="{{ $navJS.RelPermalink }}" integrity="{{ $navJS.Data.Integrity }}" defer></script>

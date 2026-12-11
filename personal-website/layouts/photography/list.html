@@ -37,14 +37,21 @@
     {{ $orientation := "1" }}
     {{ with $img.Meta }}{{ with .Exif }}{{ $orientation = printf "%v" .Orientation }}{{ end }}{{ end }}
     {{ if ne $orientation "1" }}{{ $img = $img.Filter images.AutoOrient }}{{ end }}
+    {{ $small := $img.Resize "300x webp" }}
     {{ $thumb := $img.Resize "600x webp" }}
+    {{ $srcset := printf "%s 300w, %s 600w" $small.RelPermalink $thumb.RelPermalink }}
+    {{ if gt $img.Width 900 }}{{ $large := $img.Resize "900x webp" }}{{ $srcset = printf "%s, %s 900w" $srcset $large.RelPermalink }}{{ end }}
     {{ $full := $img.Process "webp" }}
     {{ if gt $img.Width 1600 }}{{ $full = $img.Resize "1600x webp" }}{{ end }}
     <div class="col-sm-6 col-lg-4">
       <div class="card card-sm">
-        <a href="{{ $full.RelPermalink }}" target="_blank" rel="noopener" class="d-block"><img src="{{ $thumb.RelPermalink }}"
-            width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" {{ if lt $list_index 3 }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }} alt="{{ $entry.title }}"
-            class="card-img-top"></a>
+        <a href="{{ $full.RelPermalink }}" target="_blank" rel="noopener" class="d-block" data-lightbox
+          data-full="{{ $full.RelPermalink }}" data-title="{{ $entry.title }}" data-location="{{ $entry.location }}">
+          <img src="{{ $thumb.RelPermalink }}" srcset="{{ $srcset }}"
+            sizes="(max-width: 575px) 100vw, (max-width: 991px) 50vw, 33vw" width="{{ $thumb.Width }}"
+            height="{{ $thumb.Height }}" {{ if lt $list_index 3 }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }}
+            decoding="async" alt="{{ $entry.title }}" class="card-img-top">
+        </a>
         <div class="card-body">
           <div class="d-flex align-items-center">
             <span class="avatar me-3 rounded" style="background-image: url({{ $page.Site.Params.coder_photo }})"></span>
@@ -63,4 +70,16 @@
   </div>
 
 </div>
+
+<dialog id="photo-lightbox" class="photo-lightbox" aria-label="Photo viewer">
+  <button type="button" class="photo-lightbox-close" aria-label="Close">&times;</button>
+  <button type="button" class="photo-lightbox-prev" aria-label="Previous photo">&lsaquo;</button>
+  <figure>
+    <img id="photo-lightbox-image" alt="" decoding="async">
+    <figcaption id="photo-lightbox-caption"></figcaption>
+  </figure>
+  <button type="button" class="photo-lightbox-next" aria-label="Next photo">&rsaquo;</button>
+</dialog>
+{{ $lightboxJS := resources.Get "js/lightbox.js" | minify | fingerprint }}
+<script src="{{ $lightboxJS.RelPermalink }}" integrity="{{ $lightboxJS.Data.Integrity }}" defer></script>
 {{end}}
