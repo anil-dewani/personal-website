@@ -1,7 +1,7 @@
 # Path 2B/2C — Search, Cloudflare Previews & Analytics
 
 Date: 2026-12-11
-Status: Implemented (preview workflow pending PR verification)
+Status: Implemented and deployed (`55baa9d`); preview URL verification in progress
 Baseline: `main` at `9cdbc38`
 
 ## Intent
@@ -44,3 +44,8 @@ Cloudflare Web Analytics alongside the existing PostHog instrumentation.
   dashboard action).
 - Preview workflow YAML parses; end-to-end verification is performed by opening a
   same-repository pull request and checking the Preview run and sticky comment.
+
+## Preview verification
+
+- A follow-up PR verifies the `preview-url` output and sticky comment now that production
+  has `preview_urls = true`.
