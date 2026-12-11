@@ -31,6 +31,8 @@ photography_link = "/photography/"
 posthog_key = "phc_4gqVuOVIDhBzWXAnyRDJAfc6ULJMw73P62nSSgnQ3Bo"
 crisp_website_id = "86f83a88-37ae-41ee-9591-2001bf08ac16"
 disqus_shortname = "solution-coder"
+# Leave empty when the zone's automatic Cloudflare Web Analytics injection is enabled.
+cloudflare_analytics_token = ""
 
 arsenal_list = [
   "Web-Application Development",
@@ -120,3 +122,14 @@ open_source_projects_link = [
 [markup.goldmark]
 [markup.goldmark.renderer]
 unsafe = true
+
+[search]
+  enable = true
+  [search.fields]
+    title = 5
+    summary = 2
+    content = 1
+  [[search.includes]]
+    kind = 'page'
+  [[search.excludes]]
+    path = '/search/**'
