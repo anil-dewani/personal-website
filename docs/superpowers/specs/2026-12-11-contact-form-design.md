@@ -1,7 +1,7 @@
 # Contact Form — Turnstile + Email Service
 
 Date: 2026-12-11
-Status: Implemented (pending deploy and live validation)
+Status: Deployed (`b0a334c`); endpoint verified; final Turnstile/email test pending a normal browser
 Baseline: `main` at `b6183e4`
 
 ## Intent
@@ -65,5 +65,9 @@ Turnstile for bot protection and Cloudflare Email Service for delivery to the si
   the site key, Turnstile script, hashed form JS, and Contact navigation link.
 - `wrangler deploy --dry-run`: Worker + assets + `EMAIL`, `ASSETS`, `MAIL_FROM`, and
   `TURNSTILE_HOSTNAMES` bindings validate.
-- Live validation: submit the form on the deployed site with a real Turnstile token, confirm
-  the success response and one delivered email, then confirm a replayed token is rejected.
+- Live production: `/contact/` returns 200; `/api/contact` returns 405 for GET, 400 for an
+  empty payload, and 403 for a dummy Turnstile token. The deploy log confirms
+  `TURNSTILE_SECRET_KEY` was bound to the Worker.
+- Remaining human test: the in-app agent browser cannot complete the Turnstile challenge
+  (`No available adapters`), so submit the form once in Chrome/Safari and confirm the
+  success message and one delivered email. The Worker rejects replayed tokens by design.
